@@ -93,7 +93,25 @@ Company-specific descriptive content may remain in:
 
 - `src/data/companies.ts`
 
-## 5. Data conventions
+## 5. UI styling conventions
+
+### Button pattern
+Use the shared button style tokens in `src/lib/button-styles.ts` for CTA links and button elements:
+
+- `buttonStyles.base` for the default monochrome button treatment
+- `buttonStyles.sm`, `buttonStyles.md`, or `buttonStyles.lg` for spacing
+- `buttonStyles.active` only for selected/toggled states such as active filters
+
+The approved default button behavior is:
+
+- default: white background, black border, black text
+- selected filter state: light neutral background, black text, stronger inset outline
+- hover: black background, pure white text
+- visited links: stay black by default and pure white on hover
+
+Do not hand-roll one-off button class strings when the shared pattern applies. Reuse the shared button style tokens so text contrast and hover behavior stay consistent across the site.
+
+## 6. Data conventions
 
 ### Company data
 For v1, company data should be:
@@ -102,6 +120,18 @@ For v1, company data should be:
 - typed
 - validated
 - grouped using the canonical category taxonomy
+
+### Company logos
+Company cards may render a company logo or brand mark from the official company website domain derived from `websiteUrl`.
+
+- keep the default logo source logic centralized in `src/lib/company-branding.ts`
+- keep rendering and fallback behavior centralized in `src/components/CompanyLogo.tsx`
+- when using Logo.dev, never call `img.logo.dev` with a token directly from client-side markup if the goal is to keep the token private
+- route Logo.dev image requests through a server endpoint such as `app/api/company-logo/route.ts`, and read the token from a server-only environment variable
+- cache fetched logo images on disk through the server route
+- use `.cache/company-logos` for local development and `/app/data/company-logos` for Docker/runtime caching
+- in Docker deployments, mount the cache directory to persistent storage so fetched logos survive restarts
+- if a specific company needs a better logo asset later, add a targeted override through shared branding logic rather than one-off component code
 
 ### Category taxonomy
 Use only the approved categories unless the user explicitly changes them:
@@ -112,7 +142,7 @@ Use only the approved categories unless the user explicitly changes them:
 - Asset Management
 - Credit & Alternatives
 
-## 6. API conventions summary
+## 7. API conventions summary
 
 Detailed contract rules live in `api-contracts.md`.
 
@@ -122,7 +152,7 @@ Lock in now:
 - keep DTO naming explicit
 - keep request/response types documented and typed
 
-## 7. Documentation conventions
+## 8. Documentation conventions
 
 When changing architecture, update the smallest relevant file:
 
@@ -133,7 +163,7 @@ When changing architecture, update the smallest relevant file:
 
 If multiple files change, also ensure `README.md` and `AGENTS.md` still point to the right source-of-truth.
 
-## 8. Best practices for AI contributors
+## 9. Best practices for AI contributors
 
 ### When scaffolding a page
 - start from the approved route structure

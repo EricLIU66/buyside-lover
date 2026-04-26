@@ -1,1 +1,8 @@
 .omx/
+.next/
+.cache/
+node_modules/
+.env*
+!.env.example
+*.log
+tsconfig.tsbuildinfo
