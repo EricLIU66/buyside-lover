@@ -1,0 +1,38 @@
+{
+  "name": "buyside-lover",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Buy-Side Lover is a finance-focused web product for researching buy-side firms and careers.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "npm run validate:data && next build",
+    "start": "node .next/standalone/server.js",
+    "lint": "eslint . --max-warnings=0",
+    "typecheck": "tsc --noEmit",
+    "validate:data": "node --experimental-strip-types scripts/validate-companies.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/EricLIU66/buyside-lover.git"
+  },
+  "bugs": {
+    "url": "https://github.com/EricLIU66/buyside-lover/issues"
+  },
+  "homepage": "https://github.com/EricLIU66/buyside-lover#readme",
+  "dependencies": {
+    "next": "^16.2.3",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.2.2",
+    "@types/node": "^25.6.0",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "eslint": "^9.39.4",
+    "eslint-config-next": "^16.2.3",
+    "tailwindcss": "^4.2.2",
+    "typescript": "^6.0.2"
+  },
+  "type": "module"
+}
